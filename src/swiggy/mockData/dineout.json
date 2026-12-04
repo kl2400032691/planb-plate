@@ -1,0 +1,9 @@
+[
+  { "id": "d01", "source": "dineout", "name": "Barbeque Hub", "restaurant": "Barbeque Hub", "price": 350, "rating": 4.4, "veg": false, "tags": ["group", "weekend", "bbq"], "whyThis": "Great for 6 people, 20% off off-peak" },
+  { "id": "d02", "source": "dineout", "name": "Spice Garden", "restaurant": "Spice Garden", "price": 300, "rating": 4.3, "veg": true, "tags": ["group", "north-indian", "veg"], "whyThis": "Pure veg, big tables for groups" },
+  { "id": "d03", "source": "dineout", "name": "The Biryani House", "restaurant": "The Biryani House", "price": 280, "rating": 4.5, "veg": false, "tags": ["group", "biryani", "weekend"], "whyThis": "Best biryani for a floor outing" },
+  { "id": "d04", "source": "dineout", "name": "Cafe Brew Point", "restaurant": "Cafe Brew Point", "price": 200, "rating": 4.2, "veg": true, "tags": ["cafe", "hangout", "budget"], "whyThis": "Cheapest option for a group hangout" },
+  { "id": "d05", "source": "dineout", "name": "Pizza Palace", "restaurant": "Pizza Palace", "price": 250, "rating": 4.1, "veg": true, "tags": ["group", "pizza", "veg"], "whyThis": "Easy pick when everyone agrees on pizza" },
+  { "id": "d06", "source": "dineout", "name": "Andhra Bhojanam", "restaurant": "Andhra Bhojanam", "price": 220, "rating": 4.4, "veg": false, "tags": ["group", "andhra", "meals", "spicy"], "whyThis": "Unlimited meals, 20% off off-peak" },
+  { "id": "d07", "source": "dineout", "name": "Dragon Wok", "restaurant": "Dragon Wok", "price": 320, "rating": 4.0, "veg": false, "tags": ["group", "chinese", "weekend"], "whyThis": "Good for larger groups, weekend offers" }
+]

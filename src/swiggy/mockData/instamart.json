@@ -1,0 +1,17 @@
+[
+  { "id": "i01", "source": "instamart", "name": "Maggi Masala Noodles 4-pack", "price": 56, "etaMins": 12, "rating": 4.5, "veg": true, "tags": ["snack", "noodles", "spicy"], "whyThis": "Cheap late-night hostel fix" },
+  { "id": "i02", "source": "instamart", "name": "Bread and Peanut Butter Combo", "price": 95, "etaMins": 10, "rating": 4.2, "veg": true, "tags": ["breakfast", "bread", "protein"], "whyThis": "Filling for under 100 rupees" },
+  { "id": "i03", "source": "instamart", "name": "Amul Milk 500ml", "price": 40, "etaMins": 10, "rating": 4.6, "veg": true, "tags": ["milk", "dairy"], "whyThis": "Quick add-on for the room" },
+  { "id": "i04", "source": "instamart", "name": "Eggs 6 pack", "price": 54, "etaMins": 11, "rating": 4.4, "veg": false, "tags": ["egg", "protein"], "whyThis": "Protein for the whole week" },
+  { "id": "i05", "source": "instamart", "name": "Yippee Noodles 4-pack", "price": 60, "etaMins": 12, "rating": 4.1, "veg": true, "tags": ["snack", "noodles", "spicy"], "whyThis": "Spicy and ready in 3 minutes" },
+  { "id": "i06", "source": "instamart", "name": "Lays Classic Salted", "price": 40, "etaMins": 9, "rating": 4.5, "veg": true, "tags": ["snack", "chips"], "whyThis": "Study-night snack" },
+  { "id": "i07", "source": "instamart", "name": "Curd Cup 400g", "price": 45, "etaMins": 10, "rating": 4.3, "veg": true, "tags": ["curd", "dairy"], "whyThis": "Makes a bland mess meal better" },
+  { "id": "i08", "source": "instamart", "name": "Poha Instant Mix", "price": 70, "etaMins": 12, "rating": 4.0, "veg": true, "tags": ["breakfast", "instant"], "whyThis": "Quick breakfast, no cooking" },
+  { "id": "i09", "source": "instamart", "name": "Peri Peri Sandwich Kit", "price": 120, "etaMins": 14, "rating": 4.2, "veg": true, "tags": ["sandwich", "spicy"], "whyThis": "Skip-the-mess dinner under 150" },
+  { "id": "i10", "source": "instamart", "name": "Banana 6 pcs", "price": 48, "etaMins": 10, "rating": 4.4, "veg": true, "tags": ["fruit", "healthy"], "whyThis": "Healthy and cheap" },
+  { "id": "i11", "source": "instamart", "name": "Roasted Chana 200g", "price": 65, "etaMins": 11, "rating": 4.3, "veg": true, "tags": ["snack", "protein", "healthy"], "whyThis": "Protein snack for study hours" },
+  { "id": "i12", "source": "instamart", "name": "Cup Noodles Chicken", "price": 85, "etaMins": 12, "rating": 4.1, "veg": false, "tags": ["noodles", "chicken", "snack"], "whyThis": "Non-veg quick meal for 85 rupees" },
+  { "id": "i13", "source": "instamart", "name": "Paneer 200g", "price": 90, "etaMins": 13, "rating": 4.4, "veg": true, "tags": ["paneer", "protein"], "whyThis": "Paneer for your floor kitchen" },
+  { "id": "i14", "source": "instamart", "name": "Cold Coffee Can", "price": 75, "etaMins": 9, "rating": 4.5, "veg": true, "tags": ["drink", "coffee"], "whyThis": "Late-night study boost" },
+  { "id": "i15", "source": "instamart", "name": "Biscuits Family Pack", "price": 50, "etaMins": 9, "rating": 4.2, "veg": true, "tags": ["snack", "biscuits"], "whyThis": "Cheap evening snack" }
+]
