@@ -16,6 +16,7 @@ interface AppState {
   clock: Clock;
   spent: number;
   completeOnboarding: (profile: StudentProfile, menu: MessMeal[], spent: number) => void;
+  addSpend: (amount: number) => void;
   setClock: (clock: Clock) => void;
   reset: () => void;
 }
@@ -31,6 +32,7 @@ export const useAppStore = create<AppState>()(
       clock: DEFAULT_CLOCK,
       spent: 0,
       completeOnboarding: (profile, menu, spent) => set({ profile, menu, spent }),
+      addSpend: (amount) => set((state) => ({ spent: state.spent + amount })),
       setClock: (clock) => set({ clock }),
       reset: () => set({ profile: null, menu: [], clock: DEFAULT_CLOCK, spent: 0 }),
     }),
