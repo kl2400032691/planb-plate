@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { OrderTracker } from "@/components/OrderTracker";
 import type { FoodOption } from "@/swiggy/types";
 import { CartCard } from "./CartCard";
@@ -20,16 +20,26 @@ interface Props {
   busy: boolean;
   remaining: number;
   onQuick: (label: string, params: FindParams) => void;
+  onSend: (text: string) => void;
   onPick: (option: FoodOption) => void;
   onConfirm: (messageId: string) => void;
+  onFeedback: (names: string[], value: "up" | "down") => void;
 }
 
-export function ChatWindow({ messages, busy, remaining, onQuick, onPick, onConfirm }: Props) {
+export function ChatWindow({ messages, busy, remaining, onQuick, onSend, onPick, onConfirm, onFeedback }: Props) {
   const endRef = useRef<HTMLDivElement>(null);
+  const [draft, setDraft] = useState("");
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, busy]);
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    if (!draft.trim() || busy) return;
+    onSend(draft);
+    setDraft("");
+  }
 
   return (
     <section className="flex min-h-0 flex-1 flex-col rounded-xl border">
@@ -53,7 +63,13 @@ export function ChatWindow({ messages, busy, remaining, onQuick, onPick, onConfi
                 />
               );
             case "order":
-              return <OrderTracker key={m.id} initial={m.order} />;
+              return (
+                <OrderTracker
+                  key={m.id}
+                  initial={m.order}
+                  onFeedback={(value) => onFeedback(m.names, value)}
+                />
+              );
           }
         })}
         {busy && <p className="text-xs text-gray-500">Checking with Swiggy…</p>}
@@ -71,6 +87,22 @@ export function ChatWindow({ messages, busy, remaining, onQuick, onPick, onConfi
           </button>
         ))}
       </div>
+      <form onSubmit={submit} className="flex gap-2 border-t p-3">
+        <input
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          placeholder="Type e.g. something cheaper and spicy"
+          aria-label="Message"
+          className="min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
+        />
+        <button
+          type="submit"
+          disabled={busy || !draft.trim()}
+          className="rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white hover:bg-orange-600 disabled:opacity-50"
+        >
+          Send
+        </button>
+      </form>
     </section>
   );
 }

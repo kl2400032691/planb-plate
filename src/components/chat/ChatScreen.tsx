@@ -1,14 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { rateMessMeal } from "@/agent/scoring";
 import { BudgetMeter } from "@/components/BudgetMeter";
+import { DemoControls } from "@/components/DemoControls";
 import { MessMenuCard } from "@/components/MessMenuCard";
 import { SwiggyActivityPanel } from "@/components/SwiggyActivityPanel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { remainingBudget } from "@/domain/budget";
 import { formatHour, getMeal, previousMeals, slotForHour } from "@/domain/messMenu";
+import { SAMPLE_SPENT } from "@/domain/preferences";
 import { useActivityStore } from "@/lib/activityStore";
 import { useAppStore } from "@/lib/store";
 import type { MessRating, StudentProfile } from "@/swiggy/types";
@@ -24,7 +26,7 @@ function nudgeText(rating: MessRating | null): string {
   return `${intro} Looks good, I'd stick with the mess.`;
 }
 
-export function ChatScreen({ profile }: { profile: StudentProfile }) {
+function ChatSession({ profile }: { profile: StudentProfile }) {
   const router = useRouter();
   const { menu, clock, spent, reset } = useAppStore();
   const [panelOpen, setPanelOpen] = useState(true);
@@ -66,8 +68,10 @@ export function ChatScreen({ profile }: { profile: StudentProfile }) {
           busy={flow.busy}
           remaining={remaining}
           onQuick={flow.findOptions}
+          onSend={flow.sendText}
           onPick={flow.pickOption}
           onConfirm={flow.confirmCart}
+          onFeedback={flow.giveFeedback}
         />
         {panelOpen && (
           <aside className="max-h-72 shrink-0 overflow-y-auto md:max-h-none md:w-80">
@@ -95,5 +99,42 @@ export function ChatScreen({ profile }: { profile: StudentProfile }) {
         )}
       </div>
     </div>
+  );
+}
+
+export function ChatScreen({ profile }: { profile: StudentProfile }) {
+  const { clock, setClock, setSpent } = useAppStore();
+  const [session, setSession] = useState(0);
+  const [demoOpen, setDemoOpen] = useState(false);
+
+  // Shift+D toggles the demo panel (ignored while typing in a field).
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      if (target && (["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) || target.isContentEditable)) {
+        return;
+      }
+      if (event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === "d") {
+        setDemoOpen((open) => !open);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <>
+      {/* The key restarts the chat when the demo clock changes or "Restart chat" is pressed. */}
+      <ChatSession key={`${clock.day}-${clock.hour}-${session}`} profile={profile} />
+      {demoOpen && (
+        <DemoControls
+          clock={clock}
+          onClock={setClock}
+          onResetBudget={() => setSpent(SAMPLE_SPENT)}
+          onRestartChat={() => setSession((n) => n + 1)}
+          onClose={() => setDemoOpen(false)}
+        />
+      )}
+    </>
   );
 }
