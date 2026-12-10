@@ -1,4 +1,4 @@
-import type { Intent } from "@/agent/intent";
+import type { AgentContext, Intent } from "@/agent/intent";
 import type { SwiggyEvent } from "@/swiggy/eventBus";
 import { useActivityStore } from "./activityStore";
 
@@ -19,11 +19,11 @@ export async function callSwiggy<T>(body: Record<string, unknown>): Promise<T> {
 }
 
 /** Sends the student's typed message to the agent and gets back an intent. */
-export async function callAgent(message: string): Promise<Intent> {
+export async function callAgent(message: string, context?: AgentContext): Promise<Intent> {
   const response = await fetch("/api/agent", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message }),
+    body: JSON.stringify({ message, context }),
   });
   const data = (await response.json()) as { intent?: Intent; error?: string };
   if (!response.ok || !data.intent) {

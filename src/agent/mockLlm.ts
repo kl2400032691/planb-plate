@@ -1,7 +1,7 @@
 import type { Intent } from "./intent";
 
 // Words that match the tags in the mock food data.
-const KEYWORDS = [
+export const KEYWORDS= [
   "spicy", "biryani", "paneer", "dosa", "noodles", "pizza", "egg", "chicken", "rice",
   "snack", "wrap", "roll", "sandwich", "coffee", "idli", "curd", "healthy", "protein", "breakfast",
 ];

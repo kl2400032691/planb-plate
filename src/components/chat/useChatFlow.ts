@@ -6,6 +6,8 @@ import { callAgent, callSwiggy } from "@/lib/api";
 import { useAppStore } from "@/lib/store";
 import type { Cart, FoodOption, Order, StudentProfile } from "@/swiggy/types";
 import type { ChatMessage } from "./types";
+import type { AgentContext } from "@/agent/intent";
+import { remainingBudget } from "@/domain/budget";
 
 export interface FindParams {
   query?: string;
@@ -106,12 +108,20 @@ export function useChatFlow(profile: StudentProfile, spent: number, intro: strin
     push({ id: nextId(), role: "agent", kind: "order", order, names });
   }
 
+    function buildContext(): AgentContext {
+    return {
+      options: lastOptions.current.map((o) => ({ name: o.name, price: o.price })),
+      hasPendingCart: messages.some((m) => m.kind === "cart" && !m.confirmed),
+      remainingBudget: remainingBudget(profile.weeklyBudget, spent),
+      messSummary: intro,
+    };
+  }
+
   async function sendText(text: string) {
     const message = text.trim();
     if (!message || busy) return;
     say("user", message);
-
-    const intent = await run(() => callAgent(message));
+    const intent = await run(() => callAgent(message, buildContext()));
     if (!intent) return;
 
     switch (intent.type) {

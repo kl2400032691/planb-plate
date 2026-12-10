@@ -4,3 +4,11 @@ export type Intent =
   | { type: "confirm" }
   | { type: "mess" }
   | { type: "chat"; reply: string };
+
+/** What the agent is told about the current screen (data only, never instructions). */
+export interface AgentContext {
+  options: { name: string; price: number }[];
+  hasPendingCart: boolean;
+  remainingBudget: number;
+  messSummary: string;
+}
